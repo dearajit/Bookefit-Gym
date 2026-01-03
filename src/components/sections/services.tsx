@@ -1,9 +1,9 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Barbell, HeartPulse, ClipboardUser, Scale, Repeat, Flame } from 'lucide-react';
+import { Dumbbell, HeartPulse, ClipboardList, Scale, Repeat, Flame } from 'lucide-react';
 
 const services = [
   {
-    icon: <Barbell className="w-8 h-8 text-primary" />,
+    icon: <Dumbbell className="w-8 h-8 text-primary" />,
     title: 'Strength Training',
     description: 'Build muscle and power with our extensive range of free weights and resistance machines.',
   },
@@ -13,7 +13,7 @@ const services = [
     description: 'Improve your endurance with our state-of-the-art treadmills, ellipticals, and more.',
   },
   {
-    icon: <ClipboardUser className="w-8 h-8 text-primary" />,
+    icon: <ClipboardList className="w-8 h-8 text-primary" />,
     title: 'Personal Training',
     description: 'Get one-on-one guidance from our expert trainers to achieve your goals faster.',
   },
