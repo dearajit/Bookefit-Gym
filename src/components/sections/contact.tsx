@@ -3,15 +3,13 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import * as z from "zod";
-import { MapPin, Phone, MessageCircle, AlertTriangle } from "lucide-react";
+import { MapPin, Phone, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { useToast } from "@/hooks/use-toast";
 import { bookConsultation } from "@/app/actions/consultation";
-import Map from "@/components/map";
-import { APIProvider } from "@vis.gl/react-google-maps";
 
 const formSchema = z.object({
   name: z.string().min(2, "Name must be at least 2 characters."),
@@ -48,8 +46,6 @@ export default function ContactSection() {
       });
     }
   }
-
-  const apiKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY;
 
   return (
     <section id="contact" className="py-20 lg:py-32 bg-background">
@@ -149,20 +145,7 @@ export default function ContactSection() {
               </Form>
             </div>
           </div>
-          <div className="space-y-8">
-            <div className="relative h-80 w-full rounded-lg overflow-hidden border">
-                {apiKey ? (
-                  <APIProvider apiKey={apiKey}>
-                      <Map />
-                  </APIProvider>
-                ) : (
-                  <div className="w-full h-full bg-muted flex flex-col items-center justify-center p-4 text-center">
-                    <AlertTriangle className="w-10 h-10 text-destructive mb-4" />
-                    <h4 className="font-bold text-lg mb-2">Google Maps API Key is Missing</h4>
-                    <p className="text-sm text-muted-foreground">To display the map, please get an API key from the Google Cloud Console, enable the "Maps JavaScript API", and add it to the `.env.local` file as `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`.</p>
-                  </div>
-                )}
-            </div>
+          <div className="space-y-8 flex flex-col justify-center">
             <div className="space-y-4 text-lg">
                 <div className="flex items-start gap-4">
                     <MapPin className="h-6 w-6 mt-1 text-primary"/>
